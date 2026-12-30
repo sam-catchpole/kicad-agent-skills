@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "mcu_mpn": "RP2354B-MINI",
+  "package": "QFN-80-SLICE",
+  "preferred_sides": {
+    "power_bus": "LEFT",
+    "debug": "TOP",
+    "analog": "BOTTOM",
+    "ui_comms": "RIGHT"
+  },
+  "reserved_system_pins": [
+    { "pin": "3", "pin_name": "RUN", "role": "Active-low reset" },
+    { "pin": "4", "pin_name": "SWDIO", "role": "SWD debug data" },
+    { "pin": "5", "pin_name": "SWCLK", "role": "SWD debug clock" }
+  ],
+  "assignments": [
+    {
+      "net": "I2C1_SDA",
+      "pin": "6",
+      "pin_name": "GPIO2",
+      "peripheral_type": "I2C_SDA",
+      "bus_group": "I2C1",
+      "hw_function": "I2C1_SDA",
+      "subsystem": "power_bus",
+      "preferred_side": "LEFT",
+      "actual_side": "LEFT",
+      "signal_max_v": 3.3
+    },
+    {
+      "net": "I2C1_SCL",
+      "pin": "7",
+      "pin_name": "GPIO3",
+      "peripheral_type": "I2C_SCL",
+      "bus_group": "I2C1",
+      "hw_function": "I2C1_SCL",
+      "subsystem": "power_bus",
+      "preferred_side": "LEFT",
+      "actual_side": "LEFT",
+      "signal_max_v": 3.3
+    },
+    {
+      "net": "UART0_TX",
+      "pin": "10",
+      "pin_name": "GPIO12",
+      "peripheral_type": "UART_TX",
+      "bus_group": "UART0",
+      "hw_function": "UART0_TX",
+      "subsystem": "analog",
+      "preferred_side": "BOTTOM",
+      "actual_side": "BOTTOM",
+      "signal_max_v": 3.3,
+      "notes": "External 10k pull-up keeps boot strap HIGH during reset."
+    },
+    {
+      "net": "UART0_RX",
+      "pin": "11",
+      "pin_name": "GPIO13",
+      "peripheral_type": "UART_RX",
+      "bus_group": "UART0",
+      "hw_function": "UART0_RX",
+      "subsystem": "analog",
+      "preferred_side": "BOTTOM",
+      "actual_side": "BOTTOM",
+      "signal_max_v": 3.3
+    },
+    {
+      "net": "MAIN_VSENSE",
+      "pin": "16",
+      "pin_name": "GPIO40_ADC0",
+      "peripheral_type": "ADC",
+      "hw_function": "ADC0",
+      "subsystem": "analog",
+      "preferred_side": "BOTTOM",
+      "actual_side": "BOTTOM",
+      "signal_max_v": 3.0
+    },
+    {
+      "net": "TFT_SCK",
+      "pin": "13",
+      "pin_name": "GPIO18",
+      "peripheral_type": "SPI_SCK",
+      "bus_group": "SPI0",
+      "hw_function": "SPI0_SCK",
+      "subsystem": "ui_comms",
+      "preferred_side": "RIGHT",
+      "actual_side": "RIGHT",
+      "signal_max_v": 3.3
+    },
+    {
+      "net": "TFT_MOSI",
+      "pin": "14",
+      "pin_name": "GPIO19",
+      "peripheral_type": "SPI_MOSI",
+      "bus_group": "SPI0",
+      "hw_function": "SPI0_TX",
+      "subsystem": "ui_comms",
+      "preferred_side": "RIGHT",
+      "actual_side": "RIGHT",
+      "signal_max_v": 3.3
+    },
+    {
+      "net": "TFT_CS",
+      "pin": "15",
+      "pin_name": "GPIO20",
+      "peripheral_type": "SPI_CS",
+      "bus_group": "SPI0",
+      "hw_function": "GPIO",
+      "subsystem": "ui_comms",
+      "preferred_side": "RIGHT",
+      "actual_side": "RIGHT",
+      "signal_max_v": 3.3
+    }
+  ],
+  "unassigned_signals": []
+}

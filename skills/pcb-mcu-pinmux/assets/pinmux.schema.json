@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCU Pin-Mux Assignment Plan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mcu_mpn",
+    "package",
+    "preferred_sides",
+    "reserved_system_pins",
+    "assignments"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "mcu_mpn": { "type": "string", "minLength": 1 },
+    "package": { "type": "string", "minLength": 1 },
+    "preferred_sides": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "enum": ["LEFT", "BOTTOM", "RIGHT", "TOP", "EP", "BGA"]
+      }
+    },
+    "reserved_system_pins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pin", "pin_name", "role"],
+        "properties": {
+          "pin": { "type": ["string", "integer"] },
+          "pin_name": { "type": "string" },
+          "role": { "type": "string" }
+        }
+      }
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "net",
+          "pin",
+          "pin_name",
+          "peripheral_type",
+          "hw_function",
+          "subsystem",
+          "preferred_side",
+          "actual_side",
+          "signal_max_v"
+        ],
+        "properties": {
+          "net": { "type": "string", "minLength": 1 },
+          "pin": { "type": ["string", "integer"] },
+          "pin_name": { "type": "string" },
+          "peripheral_type": {
+            "type": "string",
+            "enum": [
+              "I2C_SDA",
+              "I2C_SCL",
+              "SPI_SCK",
+              "SPI_MOSI",
+              "SPI_MISO",
+              "SPI_CS",
+              "UART_TX",
+              "UART_RX",
+              "PWM",
+              "ADC",
+              "GPIO",
+              "PIO",
+              "USB",
+              "SWD",
+              "CLOCK",
+              "SYSTEM"
+            ]
+          },
+          "bus_group": { "type": "string" },
+          "hw_function": { "type": "string" },
+          "allow_pio_override": { "type": "boolean" },
+          "subsystem": { "type": "string" },
+          "preferred_side": {
+            "type": "string",
+            "enum": ["LEFT", "BOTTOM", "RIGHT", "TOP", "EP", "BGA"]
+          },
+          "actual_side": {
+            "type": "string",
+            "enum": ["LEFT", "BOTTOM", "RIGHT", "TOP", "EP", "BGA"]
+          },
+          "signal_max_v": { "type": "number" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "unassigned_signals": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

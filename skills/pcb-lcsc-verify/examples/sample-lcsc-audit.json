@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "db_path": ".cache/jlcpcb-parts.db",
+  "bom_path": "BOM_EXAMPLE.csv",
+  "summary": {
+    "total_rows": 4,
+    "pass_count": 1,
+    "warn_count": 0,
+    "fail_count": 3
+  },
+  "findings": [
+    {
+      "severity": "FAIL",
+      "code": "CATEGORY_MISMATCH",
+      "row": 2,
+      "designator": "C_MAIN_OUT1",
+      "lcsc": "C165219",
+      "expected": "capacitor",
+      "actual": "MOSFET (ME2306A, SOT-23)",
+      "message": "Expected capacitor for C_MAIN_OUT1, but C165219 is a MOSFET."
+    },
+    {
+      "severity": "FAIL",
+      "code": "PACKAGE_MISMATCH",
+      "row": 3,
+      "designator": "D_TVS_LDO1",
+      "lcsc": "C78387",
+      "expected": "SMA",
+      "actual": "THT",
+      "message": "BOM footprint expects SMA, but C78387 is THT."
+    },
+    {
+      "severity": "FAIL",
+      "code": "OUT_OF_STOCK",
+      "row": 4,
+      "designator": "U4",
+      "lcsc": "C999900",
+      "expected": ">=50",
+      "actual": "0",
+      "message": "C999900 (SC8701QDER) has 0 stock."
+    }
+  ]
+}

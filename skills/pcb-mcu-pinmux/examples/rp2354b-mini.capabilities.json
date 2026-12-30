@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "mcu_mpn": "RP2354B-MINI",
+  "package": "QFN-80-SLICE",
+  "vdd_nominal_v": 3.3,
+  "pins": [
+    { "pin": "1", "name": "IOVDD", "side": "LEFT", "domain": "power", "abs_max_v": 3.6, "is_reserved": true, "alt_functions": [] },
+    { "pin": "2", "name": "GND", "side": "LEFT", "domain": "ground", "abs_max_v": 0.3, "is_reserved": true, "alt_functions": [] },
+    { "pin": "3", "name": "RUN", "side": "TOP", "domain": "system", "abs_max_v": 3.6, "is_reserved": true, "alt_functions": ["RESET"] },
+    { "pin": "4", "name": "SWDIO", "side": "TOP", "domain": "system", "abs_max_v": 3.6, "is_reserved": true, "alt_functions": ["SWDIO"] },
+    { "pin": "5", "name": "SWCLK", "side": "TOP", "domain": "system", "abs_max_v": 3.6, "is_reserved": true, "alt_functions": ["SWCLK"] },
+    { "pin": "6", "name": "GPIO2", "side": "LEFT", "domain": "gpio", "abs_max_v": 3.6, "alt_functions": ["GPIO", "I2C1_SDA", "SPI0_SCK"] },
+    { "pin": "7", "name": "GPIO3", "side": "LEFT", "domain": "gpio", "abs_max_v": 3.6, "alt_functions": ["GPIO", "I2C1_SCL", "SPI0_TX"] },
+    { "pin": "8", "name": "GPIO4", "side": "LEFT", "domain": "gpio", "abs_max_v": 3.6, "alt_functions": ["GPIO", "I2C0_SDA", "UART1_TX"] },
+    { "pin": "9", "name": "GPIO5", "side": "LEFT", "domain": "gpio", "abs_max_v": 3.6, "alt_functions": ["GPIO", "I2C0_SCL", "UART1_RX"] },
+    { "pin": "10", "name": "GPIO12", "side": "BOTTOM", "domain": "gpio", "abs_max_v": 3.6, "is_strapping": true, "alt_functions": ["GPIO", "UART0_TX", "PWM6_A"] },
+    { "pin": "11", "name": "GPIO13", "side": "BOTTOM", "domain": "gpio", "abs_max_v": 3.6, "alt_functions": ["GPIO", "UART0_RX", "PWM6_B"] },
+    { "pin": "12", "name": "GPIO16", "side": "RIGHT", "domain": "gpio", "abs_max_v": 3.6, "alt_functions": ["GPIO", "SPI0_RX", "I2C0_SDA"] },
+    { "pin": "13", "name": "GPIO18", "side": "RIGHT", "domain": "gpio", "abs_max_v": 3.6, "alt_functions": ["GPIO", "SPI0_SCK", "PWM1_A"] },
+    { "pin": "14", "name": "GPIO19", "side": "RIGHT", "domain": "gpio", "abs_max_v": 3.6, "alt_functions": ["GPIO", "SPI0_TX", "PWM1_B"] },
+    { "pin": "15", "name": "GPIO20", "side": "RIGHT", "domain": "gpio", "abs_max_v": 3.6, "alt_functions": ["GPIO", "I2C0_SDA"] },
+    { "pin": "16", "name": "GPIO40_ADC0", "side": "BOTTOM", "domain": "analog", "abs_max_v": 3.6, "alt_functions": ["GPIO", "ADC0"] }
+  ]
+}

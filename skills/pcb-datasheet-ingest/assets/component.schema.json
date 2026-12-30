@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/pcb-hardware/component.schema.json",
+  "title": "PCB Component Datasheet Dossier",
+  "description": "Validated per-component metadata, pinout, and reference-image manifest compiled into _index/ic_summary.csv and _index/pinouts.csv.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mpn",
+    "manufacturer",
+    "package",
+    "pin_count",
+    "source_pdf",
+    "datasheet_link",
+    "electrical",
+    "images",
+    "pinout_cross_check",
+    "human_verified",
+    "pins"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "mpn": { "type": "string", "minLength": 1 },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "manufacturer": { "type": "string", "minLength": 1 },
+    "package": { "type": "string", "minLength": 1 },
+    "package_variant": { "type": ["string", "null"] },
+    "pin_count": { "type": "integer", "minimum": 1 },
+    "pitch_mm": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "source_pdf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256", "size_mb", "total_pages", "gitignored"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "url": { "type": ["string", "null"] },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size_mb": { "type": "number", "minimum": 0 },
+        "total_pages": { "type": "integer", "minimum": 1 },
+        "gitignored": { "type": "boolean" }
+      }
+    },
+    "datasheet_link": { "type": "string", "minLength": 1 },
+    "electrical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ep_rule", "quirks"],
+      "properties": {
+        "vin_min_v": { "type": ["number", "null"] },
+        "vin_max_v": { "type": ["number", "null"] },
+        "uvlo_v": { "type": ["number", "null"] },
+        "t_on_min_ns": { "type": ["number", "null"] },
+        "theta_ja_cw": { "type": ["number", "null"] },
+        "ep_rule": {
+          "type": "string",
+          "enum": ["none", "connect_gnd", "connect_pgnd", "connect_agnd", "leave_floating", "see_datasheet"]
+        },
+        "quirks": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "images": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pinout", "typical_circuit", "pcb_layout", "package_drawing"],
+      "properties": {
+        "pinout": { "$ref": "#/$defs/imageEntry" },
+        "typical_circuit": { "$ref": "#/$defs/imageEntry" },
+        "pcb_layout": { "$ref": "#/$defs/imageEntry" },
+        "package_drawing": { "$ref": "#/$defs/imageEntry" }
+      }
+    },
+    "pinout_cross_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diagram_page", "table_pages", "status", "discrepancies"],
+      "properties": {
+        "diagram_page": { "type": ["integer", "null"], "minimum": 1 },
+        "table_pages": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["matched", "resolved_with_user", "single_source_only", "unresolved"]
+        },
+        "discrepancies": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "human_verified": { "type": "boolean" },
+    "pins": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pin", "name", "dir", "pdf_page"],
+        "properties": {
+          "pin": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "dir": {
+            "type": "string",
+            "enum": ["power", "gnd", "in", "out", "io", "passive", "nc", "ep"]
+          },
+          "abs_max_v": { "type": ["string", "number", "null"] },
+          "required_ext": { "type": ["string", "null"] },
+          "pdf_page": { "type": "integer", "minimum": 1 },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "imageEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "file": { "type": ["string", "null"] },
+        "pdf_page": { "type": ["integer", "null"], "minimum": 1 },
+        "status": { "type": "string", "enum": ["extracted", "not_in_datasheet"] }
+      }
+    }
+  }
+}

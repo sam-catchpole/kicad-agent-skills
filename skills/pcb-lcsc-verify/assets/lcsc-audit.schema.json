@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/pcb-hardware/lcsc-audit.schema.json",
+  "title": "LCSC BOM Verification Audit Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "db_path", "summary", "findings"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "db_path": { "type": "string" },
+    "bom_path": { "type": ["string", "null"] },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_rows", "pass_count", "warn_count", "fail_count"],
+      "properties": {
+        "total_rows": { "type": "integer", "minimum": 0 },
+        "pass_count": { "type": "integer", "minimum": 0 },
+        "warn_count": { "type": "integer", "minimum": 0 },
+        "fail_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "code", "lcsc", "message"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["FAIL", "WARN"] },
+          "code": {
+            "type": "string",
+            "enum": [
+              "TBD_UNRESOLVED",
+              "NOT_FOUND",
+              "OUT_OF_STOCK",
+              "LOW_STOCK",
+              "DUPLICATE_DESIGNATOR",
+              "CATEGORY_MISMATCH",
+              "VALUE_MISMATCH",
+              "PACKAGE_MISMATCH"
+            ]
+          },
+          "row": { "type": ["integer", "null"] },
+          "designator": { "type": ["string", "null"] },
+          "lcsc": { "type": "string" },
+          "expected": { "type": ["string", "null"] },
+          "actual": { "type": ["string", "null"] },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}

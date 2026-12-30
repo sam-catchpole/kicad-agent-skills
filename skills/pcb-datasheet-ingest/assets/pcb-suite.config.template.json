@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "components_dir": "components",
+  "kicad_project_dir": ".",
+  "pdf_max_commit_mb": 20,
+  "pdf_gitignore_policy": "over_mb_ask",
+  "datasheet_link_mode": "relative_with_url_fallback",
+  "lcsc_db_backend": "ask",
+  "lcsc_db_ttl_days": 7,
+  "bom_designator_delimiter": ",",
+  "stamp_properties": [
+    "LCSC",
+    "Manufacturer",
+    "Part No",
+    "JLCPCB_Type",
+    "Datasheet"
+  ]
+}

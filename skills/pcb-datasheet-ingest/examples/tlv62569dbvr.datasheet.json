@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "mpn": "TLV62569DBVR",
+  "aliases": ["TLV62569", "TLV62569DBV"],
+  "manufacturer": "Texas Instruments",
+  "package": "SOT-23-5",
+  "package_variant": "DBV",
+  "pin_count": 5,
+  "pitch_mm": 0.95,
+  "source_pdf": {
+    "file": "components/TLV62569DBVR/TLV62569DBVR.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/tlv62569.pdf",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "size_mb": 1.42,
+    "total_pages": 28,
+    "gitignored": false
+  },
+  "datasheet_link": "${KIPRJMOD}/components/TLV62569DBVR/TLV62569DBVR.pdf",
+  "electrical": {
+    "vin_min_v": 2.5,
+    "vin_max_v": 5.5,
+    "uvlo_v": 2.3,
+    "t_on_min_ns": null,
+    "theta_ja_cw": null,
+    "ep_rule": "none",
+    "quirks": [
+      "DBV (SOT-23-5) pinout is 1=EN, 5=FB — do not confuse with other buck converters that place 1=FB, 5=EN."
+    ]
+  },
+  "images": {
+    "pinout": {
+      "file": "components/TLV62569DBVR/images/TLV62569DBVR_pinout.png",
+      "pdf_page": 3,
+      "status": "extracted"
+    },
+    "typical_circuit": {
+      "file": "components/TLV62569DBVR/images/TLV62569DBVR_typical_circuit.png",
+      "pdf_page": 1,
+      "status": "extracted"
+    },
+    "pcb_layout": {
+      "file": "components/TLV62569DBVR/images/TLV62569DBVR_pcb_layout.png",
+      "pdf_page": 18,
+      "status": "extracted"
+    },
+    "package_drawing": {
+      "file": "components/TLV62569DBVR/images/TLV62569DBVR_package_drawing.png",
+      "pdf_page": 25,
+      "status": "extracted"
+    }
+  },
+  "pinout_cross_check": {
+    "diagram_page": 3,
+    "table_pages": [3],
+    "status": "matched",
+    "discrepancies": []
+  },
+  "human_verified": false,
+  "pins": [
+    {
+      "pin": "1",
+      "name": "EN",
+      "dir": "in",
+      "abs_max_v": 5.5,
+      "required_ext": null,
+      "pdf_page": 3,
+      "notes": "Enable input (active high)"
+    },
+    {
+      "pin": "2",
+      "name": "GND",
+      "dir": "gnd",
+      "abs_max_v": null,
+      "required_ext": null,
+      "pdf_page": 3,
+      "notes": "Ground"
+    },
+    {
+      "pin": "3",
+      "name": "SW",
+      "dir": "out",
+      "abs_max_v": 5.5,
+      "required_ext": "Inductor to VOUT",
+      "pdf_page": 3,
+      "notes": "Switch node"
+    },
+    {
+      "pin": "4",
+      "name": "VIN",
+      "dir": "power",
+      "abs_max_v": 5.5,
+      "required_ext": "Local input bypass cap to GND",
+      "pdf_page": 3,
+      "notes": "Power input"
+    },
+    {
+      "pin": "5",
+      "name": "FB",
+      "dir": "in",
+      "abs_max_v": 5.5,
+      "required_ext": "Feedback resistor divider",
+      "pdf_page": 3,
+      "notes": "Feedback input"
+    }
+  ]
+}

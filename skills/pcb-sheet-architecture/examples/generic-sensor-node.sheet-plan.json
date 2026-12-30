@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "project_name": "Generic Sensor Node",
+  "root_sheet_file": "Generic_Sensor_Node.kicad_sch",
+  "root_paper": "A3",
+  "root_role": "top_level_block_diagram",
+  "cross_sheet_style": "hierarchical_pins",
+  "ground_domains": [
+    {
+      "name": "GND",
+      "role": "Primary digital and logic reference ground",
+      "is_primary": true
+    },
+    {
+      "name": "PGND",
+      "role": "High-current switching buck return",
+      "star_tie_sheet": "power_input",
+      "star_tie_ref": "NT_PGND1",
+      "notes": "Single-point star tie to GND near input bulk capacitor return."
+    },
+    {
+      "name": "AGND",
+      "role": "Quiet analog sensor and ADC reference return",
+      "star_tie_sheet": "sensor_afe",
+      "star_tie_ref": "NT_AGND1",
+      "notes": "Kelvin-returned to GND away from switching loops."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "power_input",
+      "page": 2,
+      "sheet_name": "Power_Input",
+      "sheet_file": "Power_Input.kicad_sch",
+      "paper": "A4",
+      "estimated_components": 28,
+      "subsystems": ["USB-C Input Protection", "3.3V Synchronous Buck", "Power-Good Monitor", "Star-Tie PGND"],
+      "ground_domains": ["GND", "PGND"]
+    },
+    {
+      "id": "mcu_comms",
+      "page": 3,
+      "sheet_name": "MCU_Comms",
+      "sheet_file": "MCU_Comms.kicad_sch",
+      "paper": "A3",
+      "estimated_components": 42,
+      "subsystems": ["MCU Core & Crystal", "SWD Debug Header", "I2C Pull-Ups", "Status LEDs"],
+      "ground_domains": ["GND"]
+    },
+    {
+      "id": "sensor_afe",
+      "page": 4,
+      "sheet_name": "Analog_Sensor_AFE",
+      "sheet_file": "Analog_Sensor_AFE.kicad_sch",
+      "paper": "A4",
+      "estimated_components": 24,
+      "subsystems": ["Precision Voltage Reference", "Sensor Conditioning Op-Amp", "External ADC", "Star-Tie AGND"],
+      "ground_domains": ["GND", "AGND"]
+    }
+  ],
+  "cross_sheet_nets": [
+    {
+      "name": "3V3_SYS",
+      "kind": "power",
+      "scope": "power_symbol",
+      "source_sheet": "power_input",
+      "target_sheets": ["mcu_comms", "sensor_afe"],
+      "direction": "output",
+      "voltage_nominal_v": 3.3,
+      "max_current_a": 0.5
+    },
+    {
+      "name": "PWR_GOOD",
+      "kind": "signal",
+      "scope": "hierarchical",
+      "source_sheet": "power_input",
+      "target_sheets": ["mcu_comms"],
+      "direction": "output"
+    },
+    {
+      "name": "I2C1_SDA",
+      "kind": "bus",
+      "scope": "hierarchical",
+      "source_sheet": "mcu_comms",
+      "target_sheets": ["sensor_afe"],
+      "direction": "bidirectional"
+    },
+    {
+      "name": "I2C1_SCL",
+      "kind": "bus",
+      "scope": "hierarchical",
+      "source_sheet": "mcu_comms",
+      "target_sheets": ["sensor_afe"],
+      "direction": "output"
+    },
+    {
+      "name": "ADC_DRDY",
+      "kind": "signal",
+      "scope": "hierarchical",
+      "source_sheet": "sensor_afe",
+      "target_sheets": ["mcu_comms"],
+      "direction": "output"
+    }
+  ],
+  "initial_assertions": [
+    {
+      "type": "pin_not_on_ground",
+      "ref": "U1",
+      "pin": "1",
+      "note": "Buck controller EN pin must not be shorted to GND."
+    },
+    {
+      "type": "must_not_be_shorted",
+      "a": { "ref": "U3", "pin": "1" },
+      "b": { "ref": "U3", "pin": "2" },
+      "note": "Sensor AFE op-amp inverting and non-inverting inputs must stay distinct."
+    }
+  ]
+}
