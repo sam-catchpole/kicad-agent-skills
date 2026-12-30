@@ -27,12 +27,12 @@ Every skill is read-only by default (mutating actions are dry-run-first and requ
 ```mermaid
 flowchart TD
     RULE["rules/pcb-invariants.md"] -.-> SPEC["DESIGN_SPEC.md"]
-    SPEC --> LCSC["1. pcb-lcsc-verify<br/>Live stock & Datasheet_URL"]
-    SPEC --> ARCH["2b. pcb-sheet-architecture<br/>sheet-plan.json & stubs"]
-    LCSC -. optional bom-verified.csv .-> ING["2a. pcb-datasheet-ingest<br/>components/<MPN>/ & _index/*.csv"]
+    SPEC --> LCSC["1. pcb-lcsc-verify<br/>Live stock and Datasheet_URL"]
+    SPEC --> ARCH["2b. pcb-sheet-architecture<br/>sheet-plan.json and stubs"]
+    LCSC -.->|"optional bom-verified.csv"| ING["2a. pcb-datasheet-ingest<br/>components/MPN and _index CSVs"]
     SPEC --> ING
-    ING --> PIN["3. pcb-mcu-pinmux<br/>pinmux.json & PINMUX.md"]
-    ARCH -. optional sheet-plan.json .-> PIN
+    ING --> PIN["3. pcb-mcu-pinmux<br/>pinmux.json and PINMUX.md"]
+    ARCH -.->|"optional sheet-plan.json"| PIN
     PIN --> SCH["Schematic Capture in KiCad"]
     ARCH --> SCH
 ```
