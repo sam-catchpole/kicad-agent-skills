@@ -8,7 +8,7 @@ These rules apply across every PCB design, schematic, simulation, BOM, and layou
 - When a vendor PDF or live database is missing, stop and inform the user instead of inventing a value.
 
 ## 2. Spec Preservation & Approval Gates
-- Treat `DESIGN_SPEC.md` (or `DESIGN_SPEC_V1.0.md`) as the source of truth for voltage ranges, current limits, rail counts, and component targets.
+- Treat `DESIGN_SPEC.md` (or other user-defined specification document) as the source of truth for voltage ranges, current limits, rail counts, and component targets.
 - Never silently drop a requirement (for example, reducing rail count, removing an external crystal, or lowering voltage headroom) during optimization or pin-budget checks; present the trade-off and obtain explicit user approval first.
 - Update the spec document whenever an approved design change modifies a locked requirement.
 
